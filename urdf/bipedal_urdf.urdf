@@ -1,0 +1,878 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="bipedal_urdf">
+  <link name="base_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-3.8457428640899016e-16 0.0 0.07490452270885374" />
+      <mass value="0.1882" />
+      <inertia ixx="0.00020721212083333338" ixy="0" ixz="0" iyy="0.0007582617208333334" iyz="0" izz="0.0006294662666666668" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/base_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/base_link.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Motor_Pelvis_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.04575217200906278 -7.079006934390675e-09 -0.017384130665173886" />
+      <mass value="0.082" />
+      <inertia ixx="1.7835069217529316e-05" ixy="0" ixz="0" iyy="2.7060069217529317e-05" iyz="0" izz="2.032575e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.0 -0.0 -0.106" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Pelvis_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.0 -0.0 -0.106" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Pelvis_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Pelvis_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.01695369148017887 -9.999999999985736e-05 -0.025885607743040114" />
+      <mass value="0.0355" />
+      <inertia ixx="1.9543999247163142e-05" ixy="0" ixz="0" iyy="2.2506186032883333e-05" iyz="0" izz="1.1505853452386857e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.05725 -0.0001 -0.0656" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Pelvis_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.05725 -0.0001 -0.0656" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Pelvis_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Motor_Thigh_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.023627172009069934 0.00038413066155683367 -7.079819289851352e-09" />
+      <mass value="0.082" />
+      <inertia ixx="1.7835069217529316e-05" ixy="0" ixz="0" iyy="2.0325752424240212e-05" iyz="0" izz="2.7060071641769528e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.021925 0.0 -0.02" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Thigh_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.021925 0.0 -0.02" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Thigh_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Thigh_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.021272323999794916 -0.020949360204393558 0.014258088587234583" />
+      <mass value="0.0383" />
+      <inertia ixx="9.105825e-06" ixy="0" ixz="0" iyy="2.0953291666666663e-05" iyz="0" izz="2.3107666666666662e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.05705 -0.0209 -0.0201" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Thigh_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.05705 -0.0209 -0.0201" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Thigh_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Thigh_Link_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-2.8209379276944446e-13 -6.032511729731072e-14 -0.007745866363742457" />
+      <mass value="0.0072" />
+      <inertia ixx="9.037499999999999e-07" ixy="0" ixz="0" iyy="1.56675e-06" iyz="0" izz="1.3542e-06" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.098175 5e-05 -0.04" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Thigh_Link_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.098175 5e-05 -0.04" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Thigh_Link_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Motor_Calf_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.02079086933442828 0.0005500070789901172 -0.01172282798908531" />
+      <mass value="0.082" />
+      <inertia ixx="2.032575e-05" ixy="0" ixz="0" iyy="2.7060069217529317e-05" iyz="0" izz="1.7835069217529316e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.07705 0.0006 -0.0121" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Calf_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.07705 0.0006 -0.0121" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Calf_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Calf_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.0009771152441114123 1.355930341964684e-17 -0.004715103357255519" />
+      <mass value="0.0419" />
+      <inertia ixx="3.871909166666667e-05" ixy="0" ixz="0" iyy="3.985304493267824e-05" iyz="0" izz="8.738803266011563e-06" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.098225 5e-05 0.02325" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Calf_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.098225 5e-05 0.02325" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Calf_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Motor_Ankle_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.00038413066557178854 -7.079031286548877e-09 -0.023627172008630917" />
+      <mass value="0.082" />
+      <inertia ixx="2.032575e-05" ixy="0" ixz="0" iyy="2.7060069217529317e-05" iyz="0" izz="1.7835069217529316e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.098225 5e-05 0.03275" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Ankle_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.098225 5e-05 0.03275" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Ankle_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Ankle_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.023975006612212524 -0.006327412059411307 -0.04052100142760515" />
+      <mass value="0.033" />
+      <inertia ixx="3.894886826671369e-05" ixy="0" ixz="0" iyy="3.857637727478909e-05" iyz="0" izz="1.1020490991924597e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.07425 0.0006 0.0679" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Ankle_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.07425 0.0006 0.0679" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Ankle_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Motor_Foot_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.022390869334428257 0.0005500070789901663 -0.011722827982583645" />
+      <mass value="0.082" />
+      <inertia ixx="2.032575e-05" ixy="0" ixz="0" iyy="2.7060069217529317e-05" iyz="0" izz="1.7835069217529316e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.07545 0.0006 0.1479" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Foot_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.07545 0.0006 0.1479" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Foot_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Foot_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-1.0269562977782698e-15 0.007080494628058191 0.0009268516991408904" />
+      <mass value="0.0686" />
+      <inertia ixx="0.00010990291666666665" ixy="0" ixz="0" iyy="2.883486666666666e-05" iyz="0" izz="9.757778333333333e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.098225 5e-05 0.18325" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Foot_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.098225 5e-05 0.18325" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Foot_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Feet_R_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="2.2879694930311167e-08 -4.0728315144934746e-08 -0.004258836622163642" />
+      <mass value="0.0264" />
+      <inertia ixx="3.474680960089205e-05" ixy="0" ixz="0" iyy="3.548609600892057e-06" iyz="0" izz="3.7551799999999995e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.098225 -0.00745 0.19675" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Feet_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.098225 -0.00745 0.19675" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Feet_R_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Motor_Pelvis_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.04575217200906577 7.079010985274473e-09 -0.01738413066517369" />
+      <mass value="0.082" />
+      <inertia ixx="1.7835069217529316e-05" ixy="0" ixz="0" iyy="2.7060069217529317e-05" iyz="0" izz="2.032575e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.0 -0.0 -0.106" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Pelvis_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.0 -0.0 -0.106" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Pelvis_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Pelvis_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.017053691480179836 -1.4563935806996073e-16 -0.030285607743039407" />
+      <mass value="0.0355" />
+      <inertia ixx="1.9543999247163142e-05" ixy="0" ixz="0" iyy="2.2506186032883333e-05" iyz="0" izz="1.1505853452386857e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.05735 -0.0 -0.07" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Pelvis_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.05735 -0.0 -0.07" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Pelvis_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Motor_Thigh_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.023627172009073855 0.00038413066155333316 7.078202111238108e-09" />
+      <mass value="0.082" />
+      <inertia ixx="1.7835069217529316e-05" ixy="0" ixz="0" iyy="2.0325752424240212e-05" iyz="0" izz="2.7060071641769528e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.021925 -0.0 -0.02" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Thigh_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.021925 -0.0 -0.02" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Thigh_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Thigh_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.02117232399979487 -0.018900639795606376 0.014258088587234347" />
+      <mass value="0.0383" />
+      <inertia ixx="9.105825e-06" ixy="0" ixz="0" iyy="2.0953291666666663e-05" iyz="0" izz="2.3107666666666662e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.05715 -0.0189 -0.0201" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Thigh_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.05715 -0.0189 -0.0201" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Thigh_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Thigh_Link_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-2.8227420401094605e-13 -5.953388823587424e-14 -0.007745866363742554" />
+      <mass value="0.0072" />
+      <inertia ixx="9.037499999999999e-07" ixy="0" ixz="0" iyy="1.56675e-06" iyz="0" izz="1.3542e-06" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.098175 -0.0 -0.04" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Thigh_Link_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.098175 -0.0 -0.04" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Thigh_Link_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Motor_Calf_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.018615869334432184 -7.079004094301401e-09 -0.011622827989085425" />
+      <mass value="0.082" />
+      <inertia ixx="2.032575e-05" ixy="0" ixz="0" iyy="2.7060069217529317e-05" iyz="0" izz="1.7835069217529316e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.079175 -0.0 -0.012" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Calf_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.079175 -0.0 -0.012" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Calf_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Calf_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0009771152441116343 2.940197753666917e-16 -0.004715103357255397" />
+      <mass value="0.0419" />
+      <inertia ixx="3.871909166666667e-05" ixy="0" ixz="0" iyy="3.985304493267824e-05" iyz="0" izz="8.738803266011563e-06" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.098175 -0.0 0.02325" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Calf_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.098175 -0.0 0.02325" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Calf_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Motor_Ankle_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00038413066556790276 7.079005140617212e-09 -0.023627172008631084" />
+      <mass value="0.082" />
+      <inertia ixx="2.032575e-05" ixy="0" ixz="0" iyy="2.7060069217529317e-05" iyz="0" izz="1.7835069217529316e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.098175 -0.0 0.03275" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Ankle_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.098175 -0.0 0.03275" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Ankle_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Ankle_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.01952499338778843 -0.0067274120594110545 -0.04052100142760724" />
+      <mass value="0.0331" />
+      <inertia ixx="3.9066895140249184e-05" ixy="0" ixz="0" iyy="3.8693275387742995e-05" iyz="0" izz="1.1053886419172854e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.07865 0.00015 0.0679" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Ankle_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.07865 0.00015 0.0679" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Ankle_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Motor_Foot_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.019540869334431957 0.00014999292098361416 -0.011722827982583756" />
+      <mass value="0.082" />
+      <inertia ixx="2.032575e-05" ixy="0" ixz="0" iyy="2.7060069217529317e-05" iyz="0" izz="1.7835069217529316e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.07825 0.00015 0.1479" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Foot_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.07825 0.00015 0.1479" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Motor_Foot_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Foot_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-1.0547118733938987e-15 0.007080494628058852 0.0009268516991406961" />
+      <mass value="0.0686" />
+      <inertia ixx="0.00010990291666666665" ixy="0" ixz="0" iyy="2.883486666666666e-05" iyz="0" izz="9.757778333333333e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.098175 -0.0 0.18325" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Foot_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.098175 -0.0 0.18325" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Foot_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Feet_L_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="2.2879694944188955e-08 -4.072831453691417e-08 -0.004258836622164169" />
+      <mass value="0.0264" />
+      <inertia ixx="3.474680960089205e-05" ixy="0" ixz="0" iyy="3.548609600892057e-06" iyz="0" izz="3.7551799999999995e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.098175 -0.0075 0.19675" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Feet_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.098175 -0.0075 0.19675" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Feet_L_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Body_Bottom_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="1.360465559652191e-14 2.4069288229178198e-17 -0.003500000000000018" />
+      <mass value="0.0445" />
+      <inertia ixx="9.479955959418003e-06" ixy="0" ixz="0" iyy="6.76227308562921e-05" iyz="0" izz="7.673927014904342e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.0 -0.0 -0.0025" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Body_Bottom_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.0 -0.0 -0.0025" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Body_Bottom_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Body_Front_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="5.805214110931033e-17 0.034260379309114054 0.07939524729826841" />
+      <mass value="0.1642" />
+      <inertia ixx="0.00037800208333333335" ixy="0" ixz="0" iyy="0.0008976266666666668" iyz="0" izz="0.0005750420833333334" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.0 -0.0 0.0045" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Body_Front_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.0 -0.0 0.0045" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Body_Front_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Body_Back_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.0007259982232439322 -0.03972205378461487 0.08317670296398386" />
+      <mass value="0.1616" />
+      <inertia ixx="0.00039322666666666663" ixy="0" ixz="0" iyy="0.0008834133333333333" iyz="0" izz="0.0005871466666666667" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.0 -0.0 0.0045" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Body_Back_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.0 -0.0 0.0045" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Body_Back_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Batt_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-4.3298697960381107e-17 -0.0125 -6.938893903907228e-17" />
+      <mass value="0.3194" />
+      <inertia ixx="7.053416666666667e-05" ixy="0" ixz="0" iyy="0.0006135141666666666" iyz="0" izz="0.0005762508333333333" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.0 0.03 -0.095" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Batt_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.0 0.03 -0.095" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Batt_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Batt_Cover_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-1.0836752293470225e-15 -0.0009569114272286253 -0.027552966509191812" />
+      <mass value="0.021" />
+      <inertia ixx="6.0667793795306805e-06" ixy="0" ixz="0" iyy="4.531541347956731e-05" iyz="0" izz="3.929150910003664e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.0 0.058 -0.1235" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Batt_Cover_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.058 -0.1235" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Batt_Cover_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Body_Top_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="3.6438089013338366e-17 -0.052500000000000095 0.001499999999999696" />
+      <mass value="0.06006" />
+      <inertia ixx="5.522516999999999e-05" ixy="0" ixz="0" iyy="0.00020024504500000006" iyz="0" izz="0.000255380125" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.0 -0.045 -0.1525" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Body_Top_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 -0.045 -0.1525" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Body_Top_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="e_mount_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.0921919093912688 -0.009948020168469698 0.009689076772841254" />
+      <mass value="0.0389" />
+      <inertia ixx="1.4631465104166665e-05" ixy="0" ixz="0" iyy="0.00012283323333333332" iyz="0" izz="0.00013580496510416664" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.09 -0.0125 -0.106" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/e_mount_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.09 -0.0125 -0.106" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/e_mount_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Jetson_nano_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.05799999999999966 -0.028999999999999995 0.0025000000000000022" />
+      <mass value="0.1716" />
+      <inertia ixx="6.648070000000001e-05" ixy="0" ixz="0" iyy="0.00013214630000000003" iyz="0" izz="0.00019791200000000004" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.011 -0.033 -0.122" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Jetson_nano_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.011 -0.033 -0.122" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/Jetson_nano_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="U2D2_1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.021000000000001483 0.02400000000000001 0.0024999999999999745" />
+      <mass value="0.0651" />
+      <inertia ixx="1.8385325e-05" ixy="0" ixz="0" iyy="1.4804825000000003e-05" iyz="0" izz="3.29189e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.037 0.024 -0.122" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/U2D2_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="silver" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.037 0.024 -0.122" />
+      <geometry>
+        <mesh filename="/home/semas/calc-inertia/bipedal_urdf_description/meshes/U2D2_1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint3" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.106" />
+    <parent link="base_link" />
+    <child link="Motor_Pelvis_R_1" />
+  </joint>
+  <joint name="pelvis_R" type="revolute">
+    <origin rpy="0 0 0" xyz="0.05725 0.0001 -0.0404" />
+    <parent link="Motor_Pelvis_R_1" />
+    <child link="Pelvis_R_1" />
+    <axis xyz="0.0 0.0 -1.0" />
+    <dynamics damping="0.0" friction="0.0" />
+    <limit effort="2.0" lower="-0.3490" upper="0.2618" velocity="4.8" />
+  </joint>
+  <joint name="joint5" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.035325 -0.0001 -0.0456" />
+    <parent link="Pelvis_R_1" />
+    <child link="Motor_Thigh_R_1" />
+  </joint>
+  <joint name="thigh_R" type="revolute">
+    <origin rpy="0 0 0" xyz="0.035125 0.0209 0.0001" />
+    <parent link="Motor_Thigh_R_1" />
+    <child link="Thigh_R_1" />
+    <axis xyz="0.0 1.0 -0.0" />
+    <dynamics damping="0.0" friction="0.0" />
+    <limit effort="2.0" lower="-0.42" upper="0.6" velocity="4.8" />
+  </joint>
+  <joint name="joint7" type="fixed">
+    <origin rpy="0 0 0" xyz="0.041125 -0.02095 0.0199" />
+    <parent link="Thigh_R_1" />
+    <child link="Thigh_Link_R_1" />
+  </joint>
+  <joint name="calf_R" type="revolute">
+    <origin rpy="0 0 0" xyz="-0.021125 -0.00055 -0.0279" />
+    <parent link="Thigh_Link_R_1" />
+    <child link="Motor_Calf_R_1" />
+    <axis xyz="-1.0 0.0 0.0" />
+    <dynamics damping="0.0" friction="0.0" />
+    <limit effort="2.0" lower="-1.0" upper="1.2741" velocity="4.8" />
+  </joint>
+  <joint name="joint9" type="fixed">
+    <origin rpy="0 0 0" xyz="0.021175 0.00055 -0.03535" />
+    <parent link="Motor_Calf_R_1" />
+    <child link="Calf_R_1" />
+  </joint>
+  <joint name="joint10" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0.0 -0.0095" />
+    <parent link="Calf_R_1" />
+    <child link="Motor_Ankle_R_1" />
+  </joint>
+  <joint name="ankle_R" type="revolute">
+    <origin rpy="0 0 0" xyz="-0.023975 -0.00055 -0.03515" />
+    <parent link="Motor_Ankle_R_1" />
+    <child link="Ankle_R_1" />
+    <axis xyz="-1.0 0.0 0.0" />
+    <dynamics damping="0.0" friction="0.0" />
+    <limit effort="2.0" lower="-2.6337" upper="0.1" velocity="4.8" />
+  </joint>
+  <joint name="foot_R" type="revolute">
+    <origin rpy="0 0 0" xyz="0.0012 0.0 -0.08" />
+    <parent link="Ankle_R_1" />
+    <child link="Motor_Foot_R_1" />
+    <axis xyz="-1.0 -0.0 -0.0" />
+    <dynamics damping="0.0" friction="0.0" />
+    <limit effort="2.0" lower="-1.0" upper="1.3" velocity="4.8" />
+  </joint>
+  <joint name="joint13" type="fixed">
+    <origin rpy="0 0 0" xyz="0.022775 0.00055 -0.03535" />
+    <parent link="Motor_Foot_R_1" />
+    <child link="Foot_R_1" />
+  </joint>
+  <joint name="joint14" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0.0075 -0.0135" />
+    <parent link="Foot_R_1" />
+    <child link="Feet_R_1" />
+  </joint>
+  <joint name="joint15" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.106" />
+    <parent link="base_link" />
+    <child link="Motor_Pelvis_L_1" />
+  </joint>
+  <joint name="pelvis_L" type="revolute">
+    <origin rpy="0 0 0" xyz="-0.05735 0.0 -0.036" />
+    <parent link="Motor_Pelvis_L_1" />
+    <child link="Pelvis_L_1" />
+    <axis xyz="0.0 0.0 -1.0" />
+    <dynamics damping="0.0" friction="0.0" />
+    <limit effort="2.0" lower="-0.2618" upper="0.3490" velocity="4.8" />
+  </joint>
+  <joint name="joint17" type="fixed">
+    <origin rpy="0 0 0" xyz="0.035425 0.0 -0.05" />
+    <parent link="Pelvis_L_1" />
+    <child link="Motor_Thigh_L_1" />
+  </joint>
+  <joint name="thigh_L" type="revolute">
+    <origin rpy="0 0 0" xyz="-0.035225 0.0189 0.0001" />
+    <parent link="Motor_Thigh_L_1" />
+    <child link="Thigh_L_1" />
+    <axis xyz="0.0 1.0 0.0" />
+    <dynamics damping="0.0" friction="0.0" />
+    <limit effort="2.0" lower="-0.6" upper="0.42" velocity="4.8" />
+  </joint>
+  <joint name="joint19" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.041025 -0.0189 0.0199" />
+    <parent link="Thigh_L_1" />
+    <child link="Thigh_Link_L_1" />
+  </joint>
+  <joint name="calf_L" type="revolute">
+    <origin rpy="0 0 0" xyz="0.019 0.0 -0.028" />
+    <parent link="Thigh_Link_L_1" />
+    <child link="Motor_Calf_L_1" />
+    <axis xyz="1.0 -0.0 -0.0" />
+    <dynamics damping="0.0" friction="0.0" />
+    <limit effort="2.0" lower="-1.2741" upper="1.0" velocity="4.8" />
+  </joint>
+  <joint name="joint21" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.019 0.0 -0.03525" />
+    <parent link="Motor_Calf_L_1" />
+    <child link="Calf_L_1" />
+  </joint>
+  <joint name="joint22" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0.0 -0.0095" />
+    <parent link="Calf_L_1" />
+    <child link="Motor_Ankle_L_1" />
+  </joint>
+  <joint name="ankle_L" type="revolute">
+    <origin rpy="0 0 0" xyz="0.019525 -0.00015 -0.03515" />
+    <parent link="Motor_Ankle_L_1" />
+    <child link="Ankle_L_1" />
+    <axis xyz="1.0 0.0 0.0" />
+    <dynamics damping="0.0" friction="0.0" />
+    <limit effort="2.0" lower="-0.1" upper="2.6337" velocity="4.8" />
+  </joint>
+  <joint name="foot_L" type="revolute">
+    <origin rpy="0 0 0" xyz="0.0004 0.0 -0.08" />
+    <parent link="Ankle_L_1" />
+    <child link="Motor_Foot_L_1" />
+    <axis xyz="1.0 0.0 0.0" />
+    <dynamics damping="0.0" friction="0.0" />
+    <limit effort="2.0" lower="-1.3" upper="1.0" velocity="4.8" />
+  </joint>
+  <joint name="joint25" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.019925 0.00015 -0.03535" />
+    <parent link="Motor_Foot_L_1" />
+    <child link="Foot_L_1" />
+  </joint>
+  <joint name="joint26" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0.0075 -0.0135" />
+    <parent link="Foot_L_1" />
+    <child link="Feet_L_1" />
+  </joint>
+  <joint name="joint27" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.0025" />
+    <parent link="base_link" />
+    <child link="Body_Bottom_1" />
+  </joint>
+  <joint name="joint28" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0.0 -0.007" />
+    <parent link="Body_Bottom_1" />
+    <child link="Body_Front_1" />
+  </joint>
+  <joint name="joint29" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0.0 -0.007" />
+    <parent link="Body_Bottom_1" />
+    <child link="Body_Back_1" />
+  </joint>
+  <joint name="joint30" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 -0.03 0.0995" />
+    <parent link="Body_Back_1" />
+    <child link="Batt_1" />
+  </joint>
+  <joint name="joint31" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.0 -0.058 0.128" />
+    <parent link="Body_Back_1" />
+    <child link="Batt_Cover_1" />
+  </joint>
+  <joint name="joint32" type="fixed">
+    <origin rpy="0 0 0" xyz="0.09 0.0125 0.106" />
+    <parent link="base_link" />
+    <child link="e_mount_1" />
+  </joint>
+  <joint name="joint33" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.079 0.0205 0.016" />
+    <parent link="e_mount_1" />
+    <child link="Jetson_nano_1" />
+  </joint>
+  <joint name="joint34" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.053 -0.0365 0.016" />
+    <parent link="e_mount_1" />
+    <child link="U2D2_1" />
+  </joint>
+  <joint name="joint35" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.0 0.045 0.157" />
+    <parent link="Body_Front_1" />
+    <child link="Body_Top_1" />
+  </joint>
+</robot>

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Motion Replay</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/papaparse/5.4.1/papaparse.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+        }
+
+        #root {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: #0a0a0a;
+            border-bottom: 2px solid #00aa88;
+            padding: 16px 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #00aa88;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .main-layout {
+            display: flex;
+            flex: 1;
+            gap: 12px;
+            padding: 12px;
+            overflow: hidden;
+        }
+
+        .left-panel, .right-panel {
+            width: 320px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 4px;
+        }
+
+        .center-panel {
+            flex: 1;
+            background-color: #0a0a0a;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .panel {
+            background-color: #2a2a2a;
+            border-radius: 4px;
+            padding: 12px;
+            color: #e0e0e0;
+            font-size: 13px;
+        }
+
+        .panel h3 {
+            font-size: 16px;
+            color: #00aa88;
+            margin-bottom: 12px;
+        }
+
+        .panel h4 {
+            font-size: 13px;
+            color: #00aa88;
+            font-weight: 600;
+            margin: 8px 0 4px 0;
+        }
+
+        .upload-button {
+            padding: 8px 16px;
+            background-color: #4a4a4a;
+            color: #e0e0e0;
+            border: 1px solid #5a5a5a;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .upload-button:hover {
+            background-color: #5a5a5a;
+        }
+
+        .filename {
+            font-size: 13px;
+            color: #b0b0b0;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .upload-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .error {
+            margin-top: 12px;
+            padding: 8px 12px;
+            background-color: #4a1a1a;
+            border: 1px solid #8a3a3a;
+            border-radius: 4px;
+            color: #ff6b6b;
+            font-size: 13px;
+        }
+
+        .mapping-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            padding: 8px;
+            background-color: #1a1a1a;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mapping-label {
+            font-weight: 600;
+            min-width: 80px;
+            color: #b0b0b0;
+        }
+
+        select {
+            flex: 1;
+            min-width: 120px;
+            padding: 4px 6px;
+            background-color: #3a3a3a;
+            color: #e0e0e0;
+            border: 1px solid #5a5a5a;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #00aa88;
+        }
+
+        label {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        input[type="checkbox"] {
+            cursor: pointer;
+            accent-color: #00aa88;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 4px 4px;
+            background-color: #3a3a3a;
+            color: #e0e0e0;
+            border: 1px solid #5a5a5a;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #00aa88;
+        }
+
+        .controls-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .control-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            padding: 6px 12px;
+            background-color: #4a4a4a;
+            color: #e0e0e0;
+            border: 1px solid #5a5a5a;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .button:hover {
+            background-color: #5a5a5a;
+        }
+
+        .button:active {
+            background-color: #3a3a3a;
+        }
+
+        .frame-display {
+            white-space: nowrap;
+        }
+
+        .frame-display span {
+            font-weight: bold;
+            color: #00aa88;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            min-width: 200px;
+            cursor: pointer;
+            accent-color: #00aa88;
+        }
+
+        .info-section {
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .info-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 4px;
+        }
+
+        .info-row span:first-child {
+            font-weight: 500;
+            color: #b0b0b0;
+        }
+
+        .info-row span:last-child {
+            color: #00dd99;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .scrollable {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <header class="header">
+            <h1>🤖 Robot Motion Replay</h1>
+            <p>프로젝트: <span id="project-name">로딩 중...</span></p>
+        </header>
+
+        <div class="main-layout">
+            <!-- LEFT PANEL -->
+            <div class="left-panel">
+                <!-- FILE UPLOAD --> 
+                <div class="panel">
+                    <h3>프로젝트 정보</h3>
+                    <div id="project-info">
+                        <div style="color: #888; font-size: 12px;">
+                            로딩 중...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JOINT MAPPING -->
+                <div class="panel" id="mapping-panel" style="display: none;">
+                    <h3>관절 매핑</h3>
+                    <div class="scrollable" id="mapping-container"></div>
+                </div>
+
+                <!-- INFO PANEL -->
+                <div class="panel" id="info-panel" style="display: none;">
+                    <h3>현재 프레임 데이터</h3>
+                    <div id="info-content"></div>
+                </div>
+            </div>
+
+            <!-- CENTER PANEL (3D VIEWER) -->
+            <div class="center-panel" id="viewer-container">
+                <div class="placeholder">URDF 파일을 로드하세요</div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="right-panel">
+                <!-- CONTROLS -->
+                <div class="panel">
+                    <div class="controls-container">
+                        <div class="control-row">
+                            <button class="button" id="play-btn" onclick="togglePlayPause()">▶</button>
+                            <div class="frame-display">
+                                프레임: <span id="current-frame">0</span> / <span id="total-frames">0</span>
+                            </div>
+                        </div>
+
+                        <input type="range" id="frame-slider" min="0" max="0" value="0" 
+                               oninput="handleFrameChange(this.value)">
+
+                        <div class="control-row">
+                            <label>
+                                재생 속도:
+                                <input type="number" id="speed-input" min="0.1" max="5" step="0.1" value="1"
+                                       onchange="app.playback.speed = parseFloat(this.value)">
+                                x
+                            </label>
+                        </div>
+
+                        <div class="control-row">
+                            <label>
+                                타임스텝 (초):
+                                <input type="number" id="dt-input" min="0.001" step="0.001" value="0.02"
+                                       onchange="app.playback.dt = parseFloat(this.value)">
+                            </label>
+                        </div>
+
+                        <button class="button" onclick="resetYaw()">Yaw 리셋</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ PROJECT CONFIG ============
+        const PROJECT_PATH = '/projects/bipedal_robot';
+        const CONFIG_URL = PROJECT_PATH + '/config.json';
+        // ============ MATH UTILITIES ============
+        function computeRollPitchFromGravity(gx, gy, gz) {
+            const magnitude = Math.sqrt(gx*gx + gy*gy + gz*gz);
+            const gxn = magnitude > 1e-6 ? gx / magnitude : 0;
+            const gyn = magnitude > 1e-6 ? gy / magnitude : 0;
+            const gzn = magnitude > 1e-6 ? gz / magnitude : 1;
+
+            const roll = Math.atan2(gyn, gzn);
+            const pitch = -Math.atan2(gxn, Math.sqrt(gyn*gyn + gzn*gzn));
+
+            return { roll, pitch };
+        }
+
+        function integrateYaw(prevYaw, angVelZ, dt) {
+            return prevYaw + angVelZ * dt;
+        }
+
+        function eulerToQuaternion(roll, pitch, yaw) {
+            const cy = Math.cos(yaw * 0.5);
+            const sy = Math.sin(yaw * 0.5);
+            const cp = Math.cos(pitch * 0.5);
+            const sp = Math.sin(pitch * 0.5);
+            const cr = Math.cos(roll * 0.5);
+            const sr = Math.sin(roll * 0.5);
+
+            return {
+                x: sr * cp * cy - cr * sp * sy,
+                y: cr * sp * cy + sr * cp * sy,
+                z: cr * cp * sy - sr * sp * cy,
+                w: cr * cp * cy + sr * sp * sy
+            };
+        }
+
+        // ============ URDF PARSER ============
+        function parseURDFXML(urdfContent) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(urdfContent, 'application/xml');
+
+            if (doc.documentElement.nodeName === 'parsererror') {
+                throw new Error('Invalid XML in URDF');
+            }
+
+            const joints = [];
+            const jointElements = doc.querySelectorAll('joint');
+
+            console.log('Total joints in URDF:', jointElements.length);
+
+            jointElements.forEach((el) => {
+                const name = el.getAttribute('name');
+                const type = el.getAttribute('type');
+
+                if (!name || !type) {
+                    console.warn('Skipping joint without name or type');
+                    return;
+                }
+                
+                if (type === 'fixed') {
+                    console.log('Skipping fixed joint:', name);
+                    return;
+                }
+
+                const axisEl = el.querySelector('axis');
+                const axisStr = axisEl ? axisEl.getAttribute('xyz') || '0 0 1' : '0 0 1';
+                const axis = axisStr.split(' ').map(s => parseFloat(s));
+
+                console.log('Added joint:', name, 'type:', type, 'axis:', axis);
+
+                joints.push({
+                    name: name,
+                    type: type,
+                    axis: axis
+                });
+            });
+
+            console.log('Total movable joints:', joints.length);
+            return joints;
+        }
+
+        // ============ CSV PARSER ============
+        function parseCSVContent(content) {
+            return new Promise((resolve, reject) => {
+                Papa.parse(content, {
+                    header: true,
+                    skipEmptyLines: true,
+                    dynamicTyping: (field) => {
+                        return field.startsWith('base_ang_vel') ||
+                               field.startsWith('projected_gravity') ||
+                               field.startsWith('commands') ||
+                               field.startsWith('dof_pos') ||
+                               field.startsWith('dof_vel') ||
+                               field.startsWith('dof_torque') ||
+                               field.startsWith('prev_actions');
+                    },
+                    complete: (results) => {
+                        resolve(results.data.filter(row => Object.keys(row).length > 0));
+                    },
+                    error: (error) => {
+                        reject(new Error('CSV 파싱 오류: ' + error.message));
+                    }
+                });
+            });
+        }
+
+        function getCSVValue(row, columnName) {
+            const value = row[columnName];
+            if (typeof value === 'number') return value;
+            if (typeof value === 'string') {
+                const parsed = parseFloat(value);
+                return isNaN(parsed) ? 0 : parsed;
+            }
+            return 0;
+        }
+
+        // ============ THREE.JS VIEWER ============
+        class Viewer {
+            constructor(container) {
+                this.container = container;
+                this.scene = null;
+                this.camera = null;
+                this.renderer = null;
+                this.rootGroup = null;
+                this.jointGroups = new Map();
+                this.init();
+            }
+
+            init() {
+                // Scene
+                this.scene = new THREE.Scene();
+                this.scene.background = new THREE.Color(0x1a1a1a);
+
+                // Camera
+                const width = this.container.clientWidth;
+                const height = this.container.clientHeight;
+                this.camera = new THREE.PerspectiveCamera(75, width / height, 0.01, 1000);
+                this.camera.position.set(1, 1, 1);
+                this.camera.lookAt(0, 0, 0);
+
+                // Renderer
+                this.renderer = new THREE.WebGLRenderer({ antialias: true });
+                this.renderer.setSize(width, height);
+                this.renderer.setPixelRatio(window.devicePixelRatio);
+                this.container.innerHTML = '';
+                this.container.appendChild(this.renderer.domElement);
+
+                // Lighting
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+                this.scene.add(ambientLight);
+
+                const directionalLight = new THREE.DirectionalLight(0xffffff, 0.6);
+                directionalLight.position.set(5, 5, 5);
+                this.scene.add(directionalLight);
+
+                // Root group
+                this.rootGroup = new THREE.Group();
+                this.scene.add(this.rootGroup);
+
+                // Axes helper
+                const axesHelper = new THREE.AxesHelper(0.3);
+                this.rootGroup.add(axesHelper);
+
+                // Camera controls
+                this.setupCameraControls();
+
+                // Animation loop
+                this.animate();
+
+                // Handle resize
+                window.addEventListener('resize', () => this.onWindowResize());
+            }
+
+            setupCameraControls() {
+                let isDragging = false;
+                let previousMousePosition = { x: 0, y: 0 };
+
+                this.renderer.domElement.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    previousMousePosition = { x: e.clientX, y: e.clientY };
+                });
+
+                this.renderer.domElement.addEventListener('mousemove', (e) => {
+                    if (isDragging) {
+                        const deltaX = e.clientX - previousMousePosition.x;
+                        const deltaY = e.clientY - previousMousePosition.y;
+
+                        const radius = this.camera.position.length();
+                        const theta = Math.atan2(this.camera.position.z, this.camera.position.x) + deltaX * 0.01;
+                        const phi = Math.acos(this.camera.position.y / radius) + deltaY * 0.01;
+
+                        const constrainedPhi = Math.max(0.1, Math.min(Math.PI - 0.1, phi));
+
+                        this.camera.position.x = radius * Math.sin(constrainedPhi) * Math.cos(theta);
+                        this.camera.position.y = radius * Math.cos(constrainedPhi);
+                        this.camera.position.z = radius * Math.sin(constrainedPhi) * Math.sin(theta);
+                        this.camera.lookAt(0, 0, 0);
+
+                        previousMousePosition = { x: e.clientX, y: e.clientY };
+                    }
+                });
+
+                this.renderer.domElement.addEventListener('mouseup', () => {
+                    isDragging = false;
+                });
+
+                this.renderer.domElement.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    const factor = e.deltaY > 0 ? 1.1 : 0.9;
+                    const pos = this.camera.position;
+                    const distance = Math.sqrt(pos.x*pos.x + pos.y*pos.y + pos.z*pos.z);
+                    const newDistance = Math.max(0.5, Math.min(10, distance * factor));
+                    const scale = newDistance / distance;
+                    this.camera.position.multiplyScalar(scale);
+                });
+            }
+
+            createJoints(urdfJoints) {
+                this.jointGroups.clear();
+                
+                // Remove all children except axes
+                while (this.rootGroup.children.length > 1) {
+                    this.rootGroup.remove(this.rootGroup.children[1]);
+                }
+
+                urdfJoints.forEach((joint, index) => {
+                    const group = new THREE.Group();
+                    this.rootGroup.add(group);
+                    this.jointGroups.set(joint.name, group);
+
+                    // Box geometry (simple fallback visualization)
+                    const geometry = new THREE.BoxGeometry(0.08, 0.15, 0.08);
+                    const material = new THREE.MeshStandardMaterial({
+                        color: 0x00aa88,
+                        metalness: 0.3,
+                        roughness: 0.7
+                    });
+                    const mesh = new THREE.Mesh(geometry, material);
+                    mesh.position.y = index * 0.2;
+                    group.add(mesh);
+                });
+            }
+
+            updateState(jointAngles, baseOrientation, urdfJoints, jointMappings) {
+                if (!this.rootGroup) return;
+
+                // Update base orientation
+                const quat = new THREE.Quaternion();
+                quat.setFromEuler(
+                    new THREE.Euler(baseOrientation.roll, baseOrientation.pitch, baseOrientation.yaw, 'XYZ')
+                );
+                this.rootGroup.quaternion.copy(quat);
+
+                // Update joint angles
+                jointMappings.forEach((mapping) => {
+                    if (!mapping.urdfJointName) return;
+
+                    const group = this.jointGroups.get(mapping.urdfJointName);
+                    if (!group) return;
+
+                    let angle = jointAngles.get(mapping.urdfJointName) || 0;
+                    if (mapping.signFlip) angle = -angle;
+                    angle += mapping.angleOffset;
+
+                    const joint = urdfJoints.find(j => j.name === mapping.urdfJointName);
+                    const axis = joint?.axis || [0, 0, 1];
+
+                    group.quaternion.setFromAxisAngle(
+                        new THREE.Vector3(axis[0], axis[1], axis[2]).normalize(),
+                        angle
+                    );
+                });
+            }
+
+            animate() {
+                requestAnimationFrame(() => this.animate());
+                this.renderer.render(this.scene, this.camera);
+            }
+
+            onWindowResize() {
+                const width = this.container.clientWidth;
+                const height = this.container.clientHeight;
+                this.camera.aspect = width / height;
+                this.camera.updateProjectionMatrix();
+                this.renderer.setSize(width, height);
+            }
+        }
+
+        // ============ APP STATE ============
+        const app = {
+            urdfJoints: [],
+            csvData: [],
+            jointMappings: [],
+            viewer: null,
+            playback: {
+                currentFrame: 0,
+                isPlaying: false,
+                speed: 1,
+                dt: 0.02,
+                baseOrientation: { roll: 0, pitch: 0, yaw: 0 },
+                yawAccumulated: 0
+            },
+            timer: null
+        };
+
+        // ============ FILE HANDLERS ============
+        async function loadProject() {
+            try {
+                // Load config
+                const configRes = await fetch(CONFIG_URL);
+                if (!configRes.ok) throw new Error('config.json을 찾을 수 없습니다');
+                
+                const config = await configRes.json();
+                document.getElementById('project-name').textContent = config.project;
+                
+                console.log('프로젝트 로드:', config.project);
+                
+                // Load URDF
+                const urdfUrl = PROJECT_PATH + '/' + config.urdf_file;
+                const urdfRes = await fetch(urdfUrl);
+                if (!urdfRes.ok) throw new Error(`URDF 파일 "${config.urdf_file}"을 찾을 수 없습니다`);
+                
+                const urdfContent = await urdfRes.text();
+                console.log('URDF 로드됨:', config.urdf_file);
+                
+                app.urdfJoints = parseURDFXML(urdfContent);
+                app.projectConfig = config;
+                
+                // Initialize joint mappings
+                app.jointMappings = [];
+                for (let i = 0; i < 10; i++) {
+                    app.jointMappings.push({
+                        dofIndex: i,
+                        urdfJointName: i < app.urdfJoints.length ? app.urdfJoints[i].name : null,
+                        signFlip: false,
+                        angleOffset: 0
+                    });
+                }
+                
+                // Initialize viewer
+                if (!app.viewer) {
+                    app.viewer = new Viewer(document.getElementById('viewer-container'));
+                }
+                app.viewer.createJoints(app.urdfJoints);
+                
+                // Show mapping panel
+                showMappingPanel();
+                updateMappingUI();
+                
+                // Update project info
+                updateProjectInfo(config);
+                
+                // Load CSV
+                const csvUrl = PROJECT_PATH + '/' + config.csv_file;
+                const csvRes = await fetch(csvUrl);
+                if (!csvRes.ok) throw new Error(`CSV 파일 "${config.csv_file}"을 찾을 수 없습니다`);
+                
+                const csvContent = await csvRes.text();
+                console.log('CSV 로드됨:', config.csv_file);
+                
+                app.csvData = await parseCSVContent(csvContent);
+                
+                if (app.csvData.length === 0) {
+                    throw new Error('CSV 파일이 비어있습니다');
+                }
+                
+                document.getElementById('total-frames').textContent = app.csvData.length;
+                document.getElementById('frame-slider').max = Math.max(0, app.csvData.length - 1);
+                
+                app.playback.currentFrame = 0;
+                app.playback.yawAccumulated = 0;
+                updateFrame();
+                
+                console.log('✓ 프로젝트 로드 완료:', app.csvData.length, '프레임');
+                
+            } catch (err) {
+                console.error('프로젝트 로드 오류:', err);
+                showError('오류: ' + err.message);
+            }
+        }
+        
+        function updateProjectInfo(config) {
+            const info = document.getElementById('project-info');
+            info.innerHTML = `
+                <div style="font-size: 12px; line-height: 1.8;">
+                    <div><strong>프로젝트:</strong> ${config.project}</div>
+                    <div><strong>URDF:</strong> ${config.urdf_file}</div>
+                    <div><strong>CSV:</strong> ${config.csv_file}</div>
+                    <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #3a3a3a;">
+                        <div><strong>관절:</strong> ${app.urdfJoints.length}개</div>
+                        <div><strong>프레임:</strong> ${app.csvData.length}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ UI UPDATES ============
+        function showError(message) {
+            document.getElementById('error-display').innerHTML = `<div class="error">${message}</div>`;
+        }
+
+        function showMappingPanel() {
+            document.getElementById('mapping-panel').style.display = 'block';
+        }
+
+        function updateMappingUI() {
+            const container = document.getElementById('mapping-container');
+            container.innerHTML = '';
+
+            app.jointMappings.forEach((mapping, index) => {
+                const row = document.createElement('div');
+                row.className = 'mapping-row';
+
+                row.innerHTML = `
+                    <div class="mapping-label">dof_pos_${index}:</div>
+                    <select onchange="updateMapping(${index}, 'joint', this.value)">
+                        <option value="">-- 미매핑 --</option>
+                        ${app.urdfJoints.map(j => 
+                            `<option value="${j.name}" ${mapping.urdfJointName === j.name ? 'selected' : ''}>
+                                ${j.name}
+                            </option>`
+                        ).join('')}
+                    </select>
+                    <label>
+                        <input type="checkbox" 
+                               ${mapping.signFlip ? 'checked' : ''}
+                               onchange="updateMapping(${index}, 'signFlip', this.checked)">
+                        반전
+                    </label>
+                    <label>
+                        오프셋:
+                        <input type="number" min="-3.14159" max="3.14159" step="0.01"
+                               value="${mapping.angleOffset.toFixed(2)}"
+                               onchange="updateMapping(${index}, 'offset', parseFloat(this.value))">
+                    </label>
+                `;
+
+                container.appendChild(row);
+            });
+        }
+
+        function updateMapping(index, field, value) {
+            if (field === 'joint') {
+                app.jointMappings[index].urdfJointName = value || null;
+            } else if (field === 'signFlip') {
+                app.jointMappings[index].signFlip = value;
+            } else if (field === 'offset') {
+                app.jointMappings[index].angleOffset = value;
+            }
+        }
+
+        function getJointAngles() {
+            const angles = new Map();
+
+            if (app.csvData.length === 0) return angles;
+
+            const row = app.csvData[app.playback.currentFrame];
+
+            app.jointMappings.forEach((mapping) => {
+                if (!mapping.urdfJointName) return;
+
+                const columnName = `dof_pos_${mapping.dofIndex}`;
+                let angle = getCSVValue(row, columnName);
+
+                if (mapping.signFlip) angle = -angle;
+                angle += mapping.angleOffset;
+
+                angles.set(mapping.urdfJointName, angle);
+            });
+
+            return angles;
+        }
+
+        function updateFrame() {
+            if (app.csvData.length === 0) return;
+
+            const row = app.csvData[app.playback.currentFrame];
+
+            // Update base orientation
+            const gx = getCSVValue(row, 'projected_gravity_0');
+            const gy = getCSVValue(row, 'projected_gravity_1');
+            const gz = getCSVValue(row, 'projected_gravity_2');
+
+            const { roll, pitch } = computeRollPitchFromGravity(gx, gy, gz);
+
+            const angVelZ = getCSVValue(row, 'base_ang_vel_2');
+            app.playback.yawAccumulated = integrateYaw(app.playback.yawAccumulated, angVelZ, app.playback.dt);
+
+            app.playback.baseOrientation = { roll, pitch, yaw: app.playback.yawAccumulated };
+
+            // Update viewer
+            if (app.viewer) {
+                const jointAngles = getJointAngles();
+                app.viewer.updateState(jointAngles, app.playback.baseOrientation, app.urdfJoints, app.jointMappings);
+            }
+
+            // Update UI
+            document.getElementById('current-frame').textContent = app.playback.currentFrame;
+            updateInfoPanel();
+        }
+
+        function updateInfoPanel() {
+            if (app.csvData.length === 0) {
+                document.getElementById('info-panel').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('info-panel').style.display = 'block';
+
+            const row = app.csvData[app.playback.currentFrame];
+            const content = document.getElementById('info-content');
+
+            const format = (n) => n.toFixed(4);
+
+            content.innerHTML = `
+                <div class="info-section">
+                    <h4>Projected Gravity</h4>
+                    <div class="info-row">
+                        <span>X:</span>
+                        <span>${format(getCSVValue(row, 'projected_gravity_0'))}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Y:</span>
+                        <span>${format(getCSVValue(row, 'projected_gravity_1'))}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Z:</span>
+                        <span>${format(getCSVValue(row, 'projected_gravity_2'))}</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>Base Angular Velocity</h4>
+                    <div class="info-row">
+                        <span>X:</span>
+                        <span>${format(getCSVValue(row, 'base_ang_vel_0'))}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Y:</span>
+                        <span>${format(getCSVValue(row, 'base_ang_vel_1'))}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Z:</span>
+                        <span>${format(getCSVValue(row, 'base_ang_vel_2'))}</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>Base Orientation</h4>
+                    <div class="info-row">
+                        <span>Roll:</span>
+                        <span>${format(app.playback.baseOrientation.roll)} rad</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Pitch:</span>
+                        <span>${format(app.playback.baseOrientation.pitch)} rad</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Yaw:</span>
+                        <span>${format(app.playback.baseOrientation.yaw)} rad</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>Commands</h4>
+                    <div class="info-row">
+                        <span>0:</span>
+                        <span>${format(getCSVValue(row, 'commands_0'))}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>1:</span>
+                        <span>${format(getCSVValue(row, 'commands_1'))}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>2:</span>
+                        <span>${format(getCSVValue(row, 'commands_2'))}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ PLAYBACK CONTROLS ============
+        function togglePlayPause() {
+            app.playback.isPlaying = !app.playback.isPlaying;
+            document.getElementById('play-btn').textContent = app.playback.isPlaying ? '⏸' : '▶';
+
+            if (app.playback.isPlaying) {
+                startPlayback();
+            } else {
+                if (app.timer !== null) {
+                    clearInterval(app.timer);
+                    app.timer = null;
+                }
+            }
+        }
+
+        function startPlayback() {
+            const frameTime = (1 / 50) * (1 / app.playback.speed) * 1000;
+
+            app.timer = setInterval(() => {
+                app.playback.currentFrame++;
+
+                if (app.playback.currentFrame >= app.csvData.length) {
+                    app.playback.currentFrame = app.csvData.length - 1;
+                    app.playback.isPlaying = false;
+                    document.getElementById('play-btn').textContent = '▶';
+                    if (app.timer !== null) {
+                        clearInterval(app.timer);
+                        app.timer = null;
+                    }
+                }
+
+                document.getElementById('frame-slider').value = app.playback.currentFrame;
+                updateFrame();
+            }, frameTime);
+        }
+
+        function handleFrameChange(value) {
+            app.playback.currentFrame = parseInt(value, 10);
+            updateFrame();
+        }
+
+        function resetYaw() {
+            app.playback.yawAccumulated = 0;
+            updateFrame();
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            console.log('=== Robot Motion Replay Loaded ===');
+            console.log('프로젝트 경로:', PROJECT_PATH);
+            loadProject();
+        });
+    </script>
+</body>
+</html>

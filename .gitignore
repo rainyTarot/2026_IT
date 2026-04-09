@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+viewer-python/venv/
+viewer-python/build/
+viewer-python/dist/
+viewer-python/*.spec
+viewer-python/_panda_stdout.txt
+viewer-python/_panda_stderr.txt
+viewer-python/_exe_stdout.txt
+viewer-python/_exe_stderr.txt
+
+.DS_Store
+Thumbs.db

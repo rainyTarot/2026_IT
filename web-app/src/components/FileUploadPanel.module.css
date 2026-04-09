@@ -1,0 +1,57 @@
+.container {
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  padding: 12px;
+  color: #e0e0e0;
+}
+
+.container h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: #00aa88;
+}
+
+.uploadRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.uploadButton {
+  padding: 8px 16px;
+  background-color: #4a4a4a;
+  color: #e0e0e0;
+  border: 1px solid #5a5a5a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.uploadButton:hover {
+  background-color: #5a5a5a;
+}
+
+.uploadButton:active {
+  background-color: #3a3a3a;
+}
+
+.filename {
+  font-size: 13px;
+  color: #b0b0b0;
+  flex: 1;
+  min-width: 150px;
+}
+
+.error {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background-color: #4a1a1a;
+  border: 1px solid #8a3a3a;
+  border-radius: 4px;
+  color: #ff6b6b;
+  font-size: 13px;
+}

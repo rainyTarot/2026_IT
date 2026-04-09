@@ -1,0 +1,87 @@
+.container {
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  padding: 12px;
+  color: #e0e0e0;
+  font-size: 13px;
+}
+
+.container h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: #00aa88;
+}
+
+.scrollable {
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  background-color: #1a1a1a;
+  border-radius: 4px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-weight: 600;
+  min-width: 80px;
+  color: #b0b0b0;
+}
+
+.select {
+  flex: 1;
+  min-width: 150px;
+  padding: 4px 6px;
+  background-color: #3a3a3a;
+  color: #e0e0e0;
+  border: 1px solid #5a5a5a;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.select:focus {
+  outline: none;
+  border-color: #00aa88;
+}
+
+.checkboxLabel {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.checkboxLabel input[type='checkbox'] {
+  cursor: pointer;
+  accent-color: #00aa88;
+}
+
+.offsetLabel {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.numberInput {
+  width: 60px;
+  padding: 4px 4px;
+  background-color: #3a3a3a;
+  color: #e0e0e0;
+  border: 1px solid #5a5a5a;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.numberInput:focus {
+  outline: none;
+  border-color: #00aa88;
+}

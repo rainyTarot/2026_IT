@@ -1,0 +1,6 @@
+{
+  "project": "bipedal_robot",
+  "urdf_file": "bipedal_urdf.urdf",
+  "csv_file": "obs_log1.csv",
+  "description": "Bipedal robot with meshes"
+}

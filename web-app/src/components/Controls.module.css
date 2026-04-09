@@ -1,0 +1,73 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.button {
+  padding: 6px 12px;
+  background-color: #4a4a4a;
+  color: #e0e0e0;
+  border: 1px solid #5a5a5a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background-color: #5a5a5a;
+}
+
+.button:active {
+  background-color: #3a3a3a;
+}
+
+.frameDisplay {
+  white-space: nowrap;
+}
+
+.frameDisplay span {
+  font-weight: bold;
+  color: #00aa88;
+}
+
+.slider {
+  flex: 1;
+  min-width: 200px;
+  cursor: pointer;
+}
+
+.numberInput {
+  width: 70px;
+  padding: 4px 6px;
+  background-color: #3a3a3a;
+  color: #e0e0e0;
+  border: 1px solid #5a5a5a;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.numberInput:focus {
+  outline: none;
+  border-color: #00aa88;
+}
+
+label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+}
